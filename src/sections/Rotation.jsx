@@ -76,8 +76,8 @@ export default function Rotation() {
           </p>
           <p className="mt-2.5 text-[13px] leading-relaxed text-soft">
             <strong className="text-chalk">Main lift</strong> — rotate it weekly: Week 1 Back Squat,
-            Week 2 Barbell Bench Press, Week 3 Deadlift (RIR 3), Week 4 Barbell Row. 4 × 5–6, RIR 2,
-            rest 3–4 min. Last set is the back-off: ~90% × 5–6, RIR 3.
+            Week 2 Barbell Bench Press, Week 3 Deadlift (RIR 3), Week 4 Barbell Row. 3 × 5–6, RIR 2,
+            rest 3–4 min + back-off 1 × 5–6 at ~90%, RIR 3.
           </p>
           <BulletList
             className="mt-2"
