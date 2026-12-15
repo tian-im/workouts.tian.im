@@ -1,4 +1,4 @@
-import { Card, Chip, Section } from "../components/ui.jsx";
+import { BulletList, Card, Section } from "../components/ui.jsx";
 import { AlertIcon } from "../components/icons.jsx";
 
 const DAYS = [
@@ -46,7 +46,7 @@ export default function Rotation() {
         </div>
       </div>
 
-      <div className="mt-4 grid gap-3 md:grid-cols-3">
+      <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Card className="p-4 sm:p-5">
           <p className="eyebrow">If you get 6 days</p>
           <p className="mt-1.5 text-[13px] leading-relaxed text-soft">
@@ -67,6 +67,32 @@ export default function Rotation() {
           <p className="mt-1.5 text-[13px] leading-relaxed text-soft">
             <strong className="text-chalk">A, C, D</strong> — push, back, hinge. Do them in that
             order, never two in one day. Two sessions a week still maintains; three builds.
+          </p>
+        </Card>
+        <Card className="p-4 sm:p-5">
+          <p className="eyebrow">If you get 1 day</p>
+          <p className="mt-1.5 text-[13px] leading-relaxed text-soft">
+            One <strong className="text-chalk">~60–75 min full-body session</strong>, once a week.
+          </p>
+          <p className="mt-2.5 text-[13px] leading-relaxed text-soft">
+            <strong className="text-chalk">Main lift</strong> — rotate it weekly: Week 1 Back Squat,
+            Week 2 Barbell Bench Press, Week 3 Deadlift (RIR 3), Week 4 Barbell Row. 3 × 5–6, RIR 2,
+            rest 3–4 min + back-off 1 × 5–6 at ~90%, RIR 3.
+          </p>
+          <BulletList
+            className="mt-2"
+            items={[
+              "Incline Dumbbell Press 3 × 10–12 · RIR 1–2 · rest 90 s",
+              "One-Arm Dumbbell Row 3 × 8–10 / arm · RIR 2 · rest 90 s",
+              "Romanian Deadlift 3 × 8–10 · RIR 2 · rest 2 min",
+              "Cable Lateral Raise 3 × 15–20 · RIR 0–1 · rest 60 s",
+              "Hanging Knee Raise 3 × 10–15 · RIR 1 · rest 60 s",
+            ]}
+          />
+          <p className="mt-2.5 text-[13px] leading-relaxed text-soft">
+            5 min easy cardio and ramp sets on the main lift first, cool down at the end, and keep
+            the weekly stretch session. Log sets in the tracker under each exercise's home session.
+            Double progression is unchanged: 2.5 kg upper, 5 kg lower.
           </p>
         </Card>
       </div>
