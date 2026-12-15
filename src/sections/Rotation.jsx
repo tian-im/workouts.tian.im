@@ -11,6 +11,38 @@ const DAYS = [
   { day: "Rest", tone: "text-mute", title: "Off", sub: "Then repeat", muted: true },
 ];
 
+const WHOLE_DAY_BLOCKS = [
+  {
+    label: "Block 1 · Morning · squat + push",
+    time: "~60 min",
+    items: [
+      "Back Squat 3 × 5–6 · RIR 2 · rest 3–4 min + back-off 1 × 5–6 at ~90%, RIR 3",
+      "Barbell Bench Press 3 × 5–6 · RIR 2 · rest 3 min + back-off 1 × 5–6 at ~90%, RIR 3",
+      "Cable Lateral Raise 3 × 15–20 · RIR 0–1 · rest 60 s",
+      "Rope Triceps Pushdown 3 × 12–15 · RIR 1 · rest 60 s",
+    ],
+  },
+  {
+    label: "Block 2 · Afternoon · hinge + pull",
+    time: "~55 min",
+    items: [
+      "Deadlift — Conventional or Trap Bar 3 × 4–5 · RIR 3 · rest 3–4 min + back-off 1 × 5–6 at ~90%, RIR 3",
+      "One-Arm Dumbbell Row 3 × 8–10 / arm · RIR 2 · rest 90 s",
+      "Seated Cable Row — Neutral Grip 3 × 10–12 · RIR 1 · rest 90 s",
+      "Face Pull 3 × 15–20 · RIR 1 · rest 60 s",
+    ],
+  },
+  {
+    label: "Block 3 · Evening · easy block + stretch",
+    time: "~30 min",
+    items: [
+      "Standing Calf Raise 3 × 8–10 · RIR 1 · rest 60 s",
+      "Hanging Knee Raise 3 × 10–15 · RIR 1 · rest 60 s",
+      "20 min stretch & mobility session",
+    ],
+  },
+];
+
 export default function Rotation() {
   return (
     <Section id="rotation" band>
@@ -46,7 +78,7 @@ export default function Rotation() {
         </div>
       </div>
 
-      <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-4 grid gap-3 sm:grid-cols-3">
         <Card className="p-4 sm:p-5">
           <p className="eyebrow">If you get 6 days</p>
           <p className="mt-1.5 text-[13px] leading-relaxed text-soft">
@@ -69,33 +101,40 @@ export default function Rotation() {
             order, never two in one day. Two sessions a week still maintains; three builds.
           </p>
         </Card>
-        <Card className="p-4 sm:p-5">
-          <p className="eyebrow">If you get 1 day</p>
-          <p className="mt-1.5 text-[13px] leading-relaxed text-soft">
-            One <strong className="text-chalk">~60–75 min full-body session</strong>, once a week.
-          </p>
-          <p className="mt-2.5 text-[13px] leading-relaxed text-soft">
-            <strong className="text-chalk">Main lift</strong> — rotate it weekly: Week 1 Back Squat,
-            Week 2 Barbell Bench Press, Week 3 Deadlift (RIR 3), Week 4 Barbell Row. 3 × 5–6, RIR 2,
-            rest 3–4 min + back-off 1 × 5–6 at ~90%, RIR 3.
-          </p>
-          <BulletList
-            className="mt-2"
-            items={[
-              "Incline Dumbbell Press 3 × 10–12 · RIR 1–2 · rest 90 s",
-              "One-Arm Dumbbell Row 3 × 8–10 / arm · RIR 2 · rest 90 s",
-              "Romanian Deadlift 3 × 8–10 · RIR 2 · rest 2 min",
-              "Cable Lateral Raise 3 × 15–20 · RIR 0–1 · rest 60 s",
-              "Hanging Knee Raise 3 × 10–15 · RIR 1 · rest 60 s",
-            ]}
-          />
-          <p className="mt-2.5 text-[13px] leading-relaxed text-soft">
-            5 min easy cardio and ramp sets on the main lift first, cool down at the end, and keep
-            the weekly stretch session. Log sets in the tracker under each exercise's home session.
-            Double progression is unchanged: 2.5 kg upper, 5 kg lower.
-          </p>
-        </Card>
       </div>
+
+      <Card className="mt-3 p-4 sm:p-5">
+        <p className="eyebrow">If you get a whole day</p>
+        <p className="mt-1.5 max-w-2xl text-[13px] leading-relaxed text-soft">
+          One <strong className="text-chalk">whole day at the gym</strong>, split into three blocks
+          with <strong className="text-chalk">2–3 h rest and a normal meal</strong> in between. Each
+          block is its own short session: 5 min easy cardio and ramp sets on the main lift first,
+          then work sets and a cool-down.
+        </p>
+        <div className="mt-4 grid gap-4 md:grid-cols-3">
+          {WHOLE_DAY_BLOCKS.map((block) => (
+            <div key={block.label}>
+              <h3 className="text-[14px] font-semibold text-chalk">{block.label}</h3>
+              <p className="mt-0.5 font-mono text-[11px] uppercase tracking-wider text-mute">
+                {block.time}
+              </p>
+              <BulletList className="mt-2" items={block.items} />
+            </div>
+          ))}
+        </div>
+        <BulletList
+          className="mt-4 border-t border-line pt-4"
+          marker="·"
+          items={[
+            "This replaces the rotation for that week — don't stack it on top.",
+            "If only two blocks fit, drop Block 3 but keep the stretch.",
+            "If you're tired, trim accessories before the compound.",
+            "Stop a set when form changes.",
+            "The 8-week block and double progression are unchanged: 2.5 kg upper, 5 kg lower.",
+            "Log sets in the tracker under each exercise's home session.",
+          ]}
+        />
+      </Card>
 
       <div className="mt-4 rounded-xl border border-ember/25 bg-ember/[0.04] p-4 sm:p-5">
         <h3 className="text-[15px] font-semibold">The rules for skipping</h3>
